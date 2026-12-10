@@ -4,6 +4,10 @@ on:
   push:
     tags:
       - '*'
+  workflow_dispatch:
+
+permissions:
+  contents: write 
 
 jobs:
   publish:
@@ -23,6 +27,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            *.tgz
+            *.tar.gz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
