@@ -26,19 +26,20 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Run make-archive
-        run: npm run build:tar
-      
       - name: Resolve release tag
         id: tag
         run: |
           if [ -n "${{ inputs.tag }}" ]; then
+            git tag -f "${{ inputs.tag }}"
             echo "value=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.ref_type }}" = "tag" ]; then
             echo "value=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
           else
             echo "value=$(git describe --tags --abbrev=0)" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Run make-archive
+        run: npm run build:tar
 
       - name: Upload to Release
         uses: softprops/action-gh-release@v2
