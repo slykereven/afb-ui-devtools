@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - '*'
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       tag:
@@ -32,6 +34,8 @@ jobs:
           if [ -n "${{ inputs.tag }}" ]; then
             git tag -f "${{ inputs.tag }}"
             echo "value=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "release" ]; then
+            echo "value=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.ref_type }}" = "tag" ]; then
             echo "value=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
           else
