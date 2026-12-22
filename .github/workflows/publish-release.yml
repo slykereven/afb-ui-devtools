@@ -45,7 +45,14 @@ jobs:
           fi
 
       - name: Run make-archive
-        run: npm run build:tar
+        run: |
+          npm run build:tar
+          sha256sum *.tar.gz > checksums.txt
+        env:
+          VERSION: ${{ steps.tag.outputs.value }}
+
+      - name: Generate release notes
+        run: node .github/scripts/release-notes.js
         env:
           VERSION: ${{ steps.tag.outputs.value }}
 
@@ -53,8 +60,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.value }}
-          generate_release_notes: true
+          body_path: RELEASE_NOTES.md
           files: |
             *.tar.gz
+            checksums.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
