@@ -46,6 +46,8 @@ jobs:
 
       - name: Run make-archive
         run: npm run build:tar
+        env:
+          VERSION: ${{ steps.tag.outputs.value }}
 
       - name: Upload to Release
         uses: softprops/action-gh-release@v2

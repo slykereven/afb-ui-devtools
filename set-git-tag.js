@@ -2,8 +2,8 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-// Fetch the latest git tag
-const gitTag = execSync('git describe --tags --abbrev=0').toString().trim();
+// Fetch the latest git tag (or use VERSION/GIT_TAG if provided)
+const gitTag = process.env.VERSION || process.env.GIT_TAG || execSync('git describe --tags --abbrev=0').toString().trim();
 
 // Define the environment file path
 const envFilePathProd = path.join(__dirname, 'src', 'environments', 'environment.prod.ts');
